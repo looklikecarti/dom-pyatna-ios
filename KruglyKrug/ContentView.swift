@@ -175,7 +175,7 @@ struct ContentView: View {
                     gazeOffset: liveGaze,
                     headTiltDegrees: liveTilt,
                     isSleeping: pet.isSleeping,
-                    showRedDrop: pet.showRedDrop,
+                    showTear: pet.showTear,
                     size: blobSize
                 )
                 .scaleEffect(bounceScale)
@@ -212,7 +212,7 @@ struct ContentView: View {
                     Circle()
                         .fill(
                             RadialGradient(
-                                colors: [Color.white.opacity(0.7), Color(hex: 0x22D3EE).opacity(0.28), Color.clear],
+                                colors: [Color.white.opacity(0.7), Color(hex: 0x3ABCF6).opacity(0.28), Color.clear],
                                 center: .center,
                                 startRadius: 2,
                                 endRadius: 26
@@ -360,17 +360,17 @@ struct ContentView: View {
                 Spacer()
 
                 Button {
-                    pet = PetStore.toggleRedDrop()
+                    pet = PetStore.toggleTear()
                     softHaptic.impactOccurred()
                     WidgetCenter.shared.reloadAllTimelines()
                 } label: {
                     HStack(spacing: 5) {
-                        Circle()
-                            .fill(pet.showRedDrop ? Color(hex: 0xE53935) : Color.white.opacity(0.25))
-                            .frame(width: 9, height: 9)
-                        Text("Капля")
+                        Image(systemName: "drop.fill")
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(pet.showTear ? Color(hex: 0x3ABCF6) : Color.white.opacity(0.28))
+                        Text("Слеза")
                             .font(.system(size: 12, weight: .semibold, design: .rounded))
-                            .foregroundStyle(Color.white.opacity(pet.showRedDrop ? 0.95 : 0.55))
+                            .foregroundStyle(Color.white.opacity(pet.showTear ? 0.95 : 0.55))
                     }
                     .padding(.horizontal, 10)
                     .padding(.vertical, 6)

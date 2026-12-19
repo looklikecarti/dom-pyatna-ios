@@ -1,41 +1,168 @@
 import SwiftUI
 
-/// Organic pear-shaped blob silhouette inspired by the minimalist gray Home Screen buddy.
+/// Asymmetric hand-drawn dome silhouette matching the custom icy-blue blob ("моё пятно").
 struct BlobShape: Shape {
     func path(in rect: CGRect) -> Path {
         let w = rect.width
         let h = rect.height
         var path = Path()
-        path.move(to: CGPoint(x: w * 0.50, y: h * 0.05))
+        path.move(to: CGPoint(x: w * 0.58, y: h * 0.05))
         path.addCurve(
-            to: CGPoint(x: w * 0.88, y: h * 0.44),
-            control1: CGPoint(x: w * 0.72, y: h * 0.04),
-            control2: CGPoint(x: w * 0.85, y: h * 0.21)
+            to: CGPoint(x: w * 0.94, y: h * 0.48),
+            control1: CGPoint(x: w * 0.79, y: h * 0.05),
+            control2: CGPoint(x: w * 0.92, y: h * 0.24)
         )
         path.addCurve(
-            to: CGPoint(x: w * 0.90, y: h * 0.78),
-            control1: CGPoint(x: w * 0.94, y: h * 0.58),
-            control2: CGPoint(x: w * 0.96, y: h * 0.70)
+            to: CGPoint(x: w * 0.91, y: h * 0.80),
+            control1: CGPoint(x: w * 0.96, y: h * 0.62),
+            control2: CGPoint(x: w * 0.96, y: h * 0.72)
         )
         path.addCurve(
-            to: CGPoint(x: w * 0.50, y: h * 0.96),
-            control1: CGPoint(x: w * 0.82, y: h * 0.91),
-            control2: CGPoint(x: w * 0.68, y: h * 0.97)
+            to: CGPoint(x: w * 0.48, y: h * 0.95),
+            control1: CGPoint(x: w * 0.83, y: h * 0.93),
+            control2: CGPoint(x: w * 0.66, y: h * 0.96)
         )
         path.addCurve(
-            to: CGPoint(x: w * 0.10, y: h * 0.78),
-            control1: CGPoint(x: w * 0.30, y: h * 0.96),
-            control2: CGPoint(x: w * 0.14, y: h * 0.90)
+            to: CGPoint(x: w * 0.08, y: h * 0.79),
+            control1: CGPoint(x: w * 0.28, y: h * 0.94),
+            control2: CGPoint(x: w * 0.12, y: h * 0.90)
         )
         path.addCurve(
-            to: CGPoint(x: w * 0.16, y: h * 0.40),
-            control1: CGPoint(x: w * 0.05, y: h * 0.64),
-            control2: CGPoint(x: w * 0.08, y: h * 0.50)
+            to: CGPoint(x: w * 0.07, y: h * 0.49),
+            control1: CGPoint(x: w * 0.04, y: h * 0.67),
+            control2: CGPoint(x: w * 0.03, y: h * 0.57)
         )
         path.addCurve(
-            to: CGPoint(x: w * 0.50, y: h * 0.05),
-            control1: CGPoint(x: w * 0.23, y: h * 0.20),
-            control2: CGPoint(x: w * 0.31, y: h * 0.06)
+            to: CGPoint(x: w * 0.58, y: h * 0.05),
+            control1: CGPoint(x: w * 0.14, y: h * 0.21),
+            control2: CGPoint(x: w * 0.34, y: h * 0.05)
+        )
+        path.closeSubpath()
+        return path
+    }
+}
+
+/// Slightly irregular hand-drawn solid eye blob (no white sclera).
+private struct OrganicEyeShape: Shape {
+    let isRight: Bool
+
+    func path(in rect: CGRect) -> Path {
+        let w = rect.width
+        let h = rect.height
+        var path = Path()
+        if isRight {
+            path.move(to: CGPoint(x: w * 0.52, y: h * 0.03))
+            path.addCurve(
+                to: CGPoint(x: w * 0.96, y: h * 0.52),
+                control1: CGPoint(x: w * 0.82, y: h * 0.04),
+                control2: CGPoint(x: w * 0.97, y: h * 0.22)
+            )
+            path.addCurve(
+                to: CGPoint(x: w * 0.48, y: h * 0.96),
+                control1: CGPoint(x: w * 0.95, y: h * 0.81),
+                control2: CGPoint(x: w * 0.75, y: h * 0.97)
+            )
+            path.addCurve(
+                to: CGPoint(x: w * 0.04, y: h * 0.49),
+                control1: CGPoint(x: w * 0.19, y: h * 0.95),
+                control2: CGPoint(x: w * 0.04, y: h * 0.78)
+            )
+            path.addCurve(
+                to: CGPoint(x: w * 0.52, y: h * 0.03),
+                control1: CGPoint(x: w * 0.04, y: h * 0.21),
+                control2: CGPoint(x: w * 0.23, y: h * 0.03)
+            )
+        } else {
+            path.move(to: CGPoint(x: w * 0.48, y: h * 0.04))
+            path.addCurve(
+                to: CGPoint(x: w * 0.95, y: h * 0.50),
+                control1: CGPoint(x: w * 0.79, y: h * 0.03),
+                control2: CGPoint(x: w * 0.96, y: h * 0.24)
+            )
+            path.addCurve(
+                to: CGPoint(x: w * 0.47, y: h * 0.96),
+                control1: CGPoint(x: w * 0.94, y: h * 0.79),
+                control2: CGPoint(x: w * 0.76, y: h * 0.96)
+            )
+            path.addCurve(
+                to: CGPoint(x: w * 0.05, y: h * 0.48),
+                control1: CGPoint(x: w * 0.19, y: h * 0.95),
+                control2: CGPoint(x: w * 0.03, y: h * 0.77)
+            )
+            path.addCurve(
+                to: CGPoint(x: w * 0.48, y: h * 0.04),
+                control1: CGPoint(x: w * 0.06, y: h * 0.20),
+                control2: CGPoint(x: w * 0.20, y: h * 0.06)
+            )
+        }
+        path.closeSubpath()
+        return path
+    }
+}
+
+/// Classic pointed-top teardrop hanging beneath the left eye.
+private struct TeardropShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        let w = rect.width
+        let h = rect.height
+        var path = Path()
+        path.move(to: CGPoint(x: w * 0.48, y: h * 0.02))
+        path.addCurve(
+            to: CGPoint(x: w * 0.96, y: h * 0.64),
+            control1: CGPoint(x: w * 0.64, y: h * 0.26),
+            control2: CGPoint(x: w * 0.96, y: h * 0.46)
+        )
+        path.addCurve(
+            to: CGPoint(x: w * 0.50, y: h * 0.98),
+            control1: CGPoint(x: w * 0.96, y: h * 0.84),
+            control2: CGPoint(x: w * 0.75, y: h * 0.98)
+        )
+        path.addCurve(
+            to: CGPoint(x: w * 0.04, y: h * 0.64),
+            control1: CGPoint(x: w * 0.24, y: h * 0.98),
+            control2: CGPoint(x: w * 0.04, y: h * 0.84)
+        )
+        path.addCurve(
+            to: CGPoint(x: w * 0.48, y: h * 0.02),
+            control1: CGPoint(x: w * 0.04, y: h * 0.46),
+            control2: CGPoint(x: w * 0.32, y: h * 0.26)
+        )
+        path.closeSubpath()
+        return path
+    }
+}
+
+/// Thick chunky diagonal frowning/open bean mouth matching the custom blob.
+private struct OrganicMouthShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        let w = rect.width
+        let h = rect.height
+        var path = Path()
+        path.move(to: CGPoint(x: w * 0.94, y: h * 0.14))
+        path.addCurve(
+            to: CGPoint(x: w * 0.64, y: h * 0.68),
+            control1: CGPoint(x: w * 1.03, y: h * 0.34),
+            control2: CGPoint(x: w * 0.86, y: h * 0.56)
+        )
+        path.addCurve(
+            to: CGPoint(x: w * 0.09, y: h * 0.94),
+            control1: CGPoint(x: w * 0.43, y: h * 0.79),
+            control2: CGPoint(x: w * 0.28, y: h * 0.99)
+        )
+        path.addCurve(
+            to: CGPoint(x: w * 0.11, y: h * 0.62),
+            control1: CGPoint(x: w * 0.00, y: h * 0.91),
+            control2: CGPoint(x: w * 0.00, y: h * 0.72)
+        )
+        path.addCurve(
+            to: CGPoint(x: w * 0.62, y: h * 0.11),
+            control1: CGPoint(x: w * 0.29, y: h * 0.46),
+            control2: CGPoint(x: w * 0.40, y: h * 0.24)
+        )
+        path.addCurve(
+            to: CGPoint(x: w * 0.94, y: h * 0.14),
+            control1: CGPoint(x: w * 0.76, y: h * 0.02),
+            control2: CGPoint(x: w * 0.89, y: h * 0.02)
         )
         path.closeSubpath()
         return path
@@ -48,28 +175,48 @@ struct BlobCharacterView: View {
     let gazeOffset: CGSize
     var headTiltDegrees: Double = 0
     var isSleeping: Bool = false
-    var showRedDrop: Bool = true
-    var size: CGFloat = 110
+    var showTear: Bool = true
+    var size: CGFloat = 118
     var monochrome: Bool = false
 
     private var strokeWidth: CGFloat {
         max(1.8, size * 0.032)
     }
 
-    private var faceShiftX: CGFloat {
-        gazeOffset.width * size * 0.075
+    private var inkColor: Color {
+        monochrome ? Color.primary : palette.outline
     }
 
-    private var faceShiftY: CGFloat {
-        gazeOffset.height * size * 0.05
+    private var faceX: CGFloat {
+        gazeOffset.width * size * 0.072
+    }
+
+    private var faceY: CGFloat {
+        gazeOffset.height * size * 0.058
+    }
+
+    private var eyeExtraX: CGFloat {
+        gazeOffset.width * size * 0.018
+    }
+
+    private var eyeExtraY: CGFloat {
+        gazeOffset.height * size * 0.014
+    }
+
+    private var mouthX: CGFloat {
+        faceX * 0.78
+    }
+
+    private var mouthY: CGFloat {
+        faceY * 0.78
     }
 
     var body: some View {
         ZStack {
             if !monochrome {
                 Ellipse()
-                    .fill(Color.black.opacity(0.32))
-                    .frame(width: size * 0.76, height: size * 0.14)
+                    .fill(Color.black.opacity(0.36))
+                    .frame(width: size * 0.78, height: size * 0.14)
                     .offset(y: size * 0.44)
                     .blur(radius: size * 0.04)
             }
@@ -77,7 +224,7 @@ struct BlobCharacterView: View {
             ZStack {
                 if monochrome {
                     BlobShape()
-                        .fill(Color.primary.opacity(0.28))
+                        .fill(Color.primary.opacity(0.24))
                         .overlay(
                             BlobShape()
                                 .stroke(Color.primary, lineWidth: strokeWidth)
@@ -87,154 +234,113 @@ struct BlobCharacterView: View {
                         .fill(
                             RadialGradient(
                                 colors: [palette.highlight, palette.fill, palette.shadow],
-                                center: UnitPoint(x: 0.36, y: 0.26),
-                                startRadius: size * 0.04,
-                                endRadius: size * 0.65
+                                center: UnitPoint(x: 0.42, y: 0.28),
+                                startRadius: size * 0.05,
+                                endRadius: size * 0.78
                             )
-                        )
-                        .overlay(
-                            // Soft top-left glass specular highlight clipped inside silhouette
-                            Ellipse()
-                                .fill(Color.white.opacity(0.18))
-                                .frame(width: size * 0.24, height: size * 0.11)
-                                .rotationEffect(.degrees(-22))
-                                .offset(x: -size * 0.12, y: -size * 0.25)
-                        )
-                        .clipShape(BlobShape())
-                        .overlay(
-                            BlobShape()
-                                .stroke(palette.outline, lineWidth: strokeWidth)
                         )
                 }
 
                 faceLayer
-                    .offset(x: faceShiftX, y: faceShiftY)
+                    .clipShape(BlobShape())
             }
             .frame(width: size, height: size * 0.96)
+            .shadow(
+                color: monochrome ? .clear : Color.black.opacity(0.32),
+                radius: size * 0.05,
+                y: size * 0.03
+            )
             .rotationEffect(.degrees(isSleeping ? -5 : headTiltDegrees))
         }
         .frame(width: size * 1.12, height: size * 1.04)
     }
 
     private var faceLayer: some View {
-        VStack(spacing: size * 0.06) {
-            ZStack(alignment: .bottomTrailing) {
-                HStack(spacing: size * 0.055) {
-                    eyeView(isRight: false)
-                    eyeView(isRight: true)
-                }
+        let eyeShiftX = faceX + eyeExtraX
+        let eyeShiftY = faceY + eyeExtraY
 
-                if showRedDrop && !monochrome && !isSleeping {
-                    // Iconic tiny crimson drop beneath the right eye
-                    Circle()
-                        .fill(Color(hex: 0xE53935))
-                        .frame(width: size * 0.068, height: size * 0.068)
-                        .overlay(
-                            Circle()
-                                .fill(Color.white.opacity(0.45))
-                                .frame(width: size * 0.022, height: size * 0.022)
-                                .offset(x: -size * 0.012, y: -size * 0.012)
-                        )
-                        .offset(x: -size * 0.045, y: size * 0.055)
-                }
+        return ZStack {
+            // Left eye (slightly lower and smaller)
+            eyeView(isRight: false)
+                .offset(x: -size * 0.095 + eyeShiftX, y: -size * 0.055 + eyeShiftY)
+
+            // Right eye (distinctly higher and slightly larger)
+            eyeView(isRight: true)
+                .offset(x: size * 0.165 + eyeShiftX, y: -size * 0.125 + eyeShiftY)
+
+            // Cyan teardrop hanging from the bottom-left edge of the LEFT eye
+            if showTear && !isSleeping && !monochrome {
+                TeardropShape()
+                    .fill(palette.tearColor)
+                    .frame(width: size * 0.068, height: size * 0.100)
+                    .overlay(
+                        Ellipse()
+                            .fill(Color.white.opacity(0.28))
+                            .frame(width: size * 0.016, height: size * 0.028)
+                            .offset(x: -size * 0.010, y: size * 0.008)
+                    )
+                    .rotationEffect(.degrees(4))
+                    .offset(x: -size * 0.132 + eyeShiftX, y: size * 0.038 + eyeShiftY)
             }
-            .overlay(alignment: .bottom) {
-                if mood == .happy && !isSleeping && !monochrome {
-                    HStack(spacing: size * 0.34) {
-                        Ellipse()
-                            .fill(Color(hex: 0xF472B6).opacity(0.42))
-                            .frame(width: size * 0.13, height: size * 0.065)
-                        Ellipse()
-                            .fill(Color(hex: 0xF472B6).opacity(0.42))
-                            .frame(width: size * 0.13, height: size * 0.065)
-                    }
-                    .offset(y: size * 0.06)
-                }
+
+            if mood == .happy && !isSleeping && !monochrome {
+                Ellipse()
+                    .fill(Color(hex: 0xF472B6).opacity(0.36))
+                    .frame(width: size * 0.12, height: size * 0.06)
+                    .offset(x: -size * 0.19 + faceX, y: size * 0.06 + faceY)
+                Ellipse()
+                    .fill(Color(hex: 0xF472B6).opacity(0.36))
+                    .frame(width: size * 0.12, height: size * 0.06)
+                    .offset(x: size * 0.25 + faceX, y: -size * 0.01 + faceY)
             }
 
             mouthView
+                .offset(x: size * 0.088 + mouthX, y: size * 0.205 + mouthY)
         }
-        .offset(y: -size * 0.02)
+        .frame(width: size, height: size * 0.96)
     }
 
     @ViewBuilder
     private func eyeView(isRight: Bool) -> some View {
-        let eyeW = size * 0.175
-        let eyeH = size * 0.225
-        let lineCol = monochrome ? Color.primary : palette.outline
+        let eyeW = isRight ? size * 0.166 : size * 0.155
+        let eyeH = isRight ? size * 0.178 : size * 0.162
 
         if isSleeping || mood == .sleepy {
             ArcShape(startAngle: .degrees(18), endAngle: .degrees(162))
-                .stroke(lineCol, style: StrokeStyle(lineWidth: strokeWidth * 0.95, lineCap: .round))
-                .frame(width: eyeW * 0.9, height: eyeH * 0.45)
-                .offset(y: -eyeH * 0.1)
+                .stroke(inkColor, style: StrokeStyle(lineWidth: max(2.8, size * 0.044), lineCap: .round))
+                .frame(width: eyeW * 0.95, height: eyeH * 0.58)
+                .offset(y: -eyeH * 0.06)
         } else if mood == .happy {
             ArcShape(startAngle: .degrees(200), endAngle: .degrees(340))
-                .stroke(lineCol, style: StrokeStyle(lineWidth: strokeWidth * 1.0, lineCap: .round))
-                .frame(width: eyeW * 0.92, height: eyeH * 0.5)
-                .offset(y: eyeH * 0.12)
+                .stroke(inkColor, style: StrokeStyle(lineWidth: max(2.8, size * 0.046), lineCap: .round))
+                .frame(width: eyeW * 0.95, height: eyeH * 0.62)
+                .offset(y: eyeH * 0.10)
         } else {
-            let pupilSize = mood == .surprised ? eyeW * 0.42 : eyeW * 0.50
-            let maxX = (eyeW - pupilSize) * 0.32
-            let maxY = (eyeH - pupilSize) * 0.28
-            let pupilOffsetX = gazeOffset.width * maxX
-            let pupilOffsetY = gazeOffset.height * maxY
-
-            ZStack {
-                Ellipse()
-                    .fill(monochrome ? Color.white : palette.eyeWhite)
-                    .frame(width: eyeW, height: eyeH)
-                    .overlay(
-                        Ellipse()
-                            .stroke(lineCol, lineWidth: strokeWidth * 0.78)
-                    )
-
-                Circle()
-                    .fill(lineCol)
-                    .frame(width: pupilSize, height: pupilSize)
-                    .offset(x: pupilOffsetX, y: pupilOffsetY)
-
-                if !monochrome {
-                    Circle()
-                        .fill(Color.white.opacity(0.9))
-                        .frame(width: pupilSize * 0.28, height: pupilSize * 0.28)
-                        .offset(
-                            x: pupilOffsetX - pupilSize * 0.17,
-                            y: pupilOffsetY - pupilSize * 0.17
-                        )
-                }
-            }
-            .frame(width: eyeW, height: eyeH)
-            .offset(y: isRight ? 0 : size * 0.008)
+            let scale: CGFloat = mood == .surprised ? 0.88 : 1.0
+            OrganicEyeShape(isRight: isRight)
+                .fill(inkColor)
+                .frame(width: eyeW * scale, height: eyeH * scale)
         }
     }
 
     @ViewBuilder
     private var mouthView: some View {
-        let lineCol = monochrome ? Color.primary : palette.outline
-
         if isSleeping || mood == .sleepy {
             Capsule()
-                .fill(lineCol)
-                .frame(width: size * 0.09, height: max(2, size * 0.028))
+                .fill(inkColor)
+                .frame(width: size * 0.10, height: max(2.5, size * 0.03))
         } else if mood == .happy {
             ArcShape(startAngle: .degrees(18), endAngle: .degrees(162))
-                .stroke(lineCol, style: StrokeStyle(lineWidth: strokeWidth * 0.95, lineCap: .round))
-                .frame(width: size * 0.22, height: size * 0.11)
+                .stroke(inkColor, style: StrokeStyle(lineWidth: max(3.0, size * 0.048), lineCap: .round))
+                .frame(width: size * 0.24, height: size * 0.12)
         } else if mood == .nom || mood == .surprised {
             Ellipse()
-                .fill(monochrome ? lineCol : Color(hex: 0x1D1E26))
-                .frame(width: size * 0.11, height: size * 0.11)
-                .overlay(
-                    Ellipse()
-                        .stroke(lineCol, lineWidth: strokeWidth * 0.65)
-                )
+                .fill(inkColor)
+                .frame(width: size * 0.14, height: size * 0.13)
         } else {
-            // Iconic calm deadpan tilted mouth
-            Capsule()
-                .fill(lineCol)
-                .frame(width: size * 0.30, height: max(2.4, strokeWidth * 0.95))
-                .rotationEffect(.degrees(mood == .curious ? -10 : -7))
+            OrganicMouthShape()
+                .fill(inkColor)
+                .frame(width: size * 0.35, height: size * 0.27)
         }
     }
 }

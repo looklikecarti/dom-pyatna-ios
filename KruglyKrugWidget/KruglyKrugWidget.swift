@@ -130,8 +130,8 @@ struct KruglyKrugWidgetEntryView: View {
                     gazeOffset: state.gaze.offset,
                     headTiltDegrees: state.gaze.headTiltDegrees,
                     isSleeping: state.isSleeping,
-                    showRedDrop: state.showRedDrop,
-                    size: 112
+                    showTear: state.showTear,
+                    size: 118
                 )
             }
             .buttonStyle(.plain)
@@ -241,8 +241,8 @@ struct KruglyKrugWidgetEntryView: View {
                     gazeOffset: state.gaze.offset,
                     headTiltDegrees: state.gaze.headTiltDegrees,
                     isSleeping: state.isSleeping,
-                    showRedDrop: state.showRedDrop,
-                    size: 92
+                    showTear: state.showTear,
+                    size: 96
                 )
             }
             .buttonStyle(.plain)
@@ -287,7 +287,7 @@ struct KruglyKrugWidgetEntryView: View {
                 gazeOffset: state.gaze.offset,
                 headTiltDegrees: state.gaze.headTiltDegrees,
                 isSleeping: state.isSleeping,
-                showRedDrop: false,
+                showTear: false,
                 size: 46,
                 monochrome: true
             )

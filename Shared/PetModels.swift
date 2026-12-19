@@ -132,65 +132,65 @@ enum CornerItem: String, Codable, CaseIterable, Hashable, Identifiable {
 }
 
 enum BlobPalette: String, Codable, CaseIterable, Hashable, Identifiable {
+    case iceBlue
     case classicGray
-    case graphite
     case lilac
     case mint
-    case cloud
+    case peach
 
     var id: String { rawValue }
 
     var displayName: String {
         switch self {
+        case .iceBlue: return "Пятно"
         case .classicGray: return "Серый"
-        case .graphite: return "Графит"
         case .lilac: return "Сирень"
         case .mint: return "Мята"
-        case .cloud: return "Облако"
+        case .peach: return "Персик"
         }
     }
 
     var fill: Color {
         switch self {
-        case .classicGray: return Color(hex: 0x8E929B)
-        case .graphite: return Color(hex: 0x5C616B)
-        case .lilac: return Color(hex: 0xA295C8)
-        case .mint: return Color(hex: 0x7EB5A6)
-        case .cloud: return Color(hex: 0xD2D6DF)
+        case .iceBlue: return Color(hex: 0xB8D5ED)
+        case .classicGray: return Color(hex: 0x9CA2AD)
+        case .lilac: return Color(hex: 0xC4B5E6)
+        case .mint: return Color(hex: 0xA7DEC9)
+        case .peach: return Color(hex: 0xF2C4B3)
         }
     }
 
     var highlight: Color {
         switch self {
-        case .classicGray: return Color(hex: 0xA9ADB6)
-        case .graphite: return Color(hex: 0x747A86)
-        case .lilac: return Color(hex: 0xBDB3DB)
-        case .mint: return Color(hex: 0x9FCCC0)
-        case .cloud: return Color(hex: 0xE6E9F0)
+        case .iceBlue: return Color(hex: 0xC6DFF3)
+        case .classicGray: return Color(hex: 0xB2B8C2)
+        case .lilac: return Color(hex: 0xD7CDF0)
+        case .mint: return Color(hex: 0xBEE9D8)
+        case .peach: return Color(hex: 0xF8D7CA)
         }
     }
 
     var shadow: Color {
         switch self {
-        case .classicGray: return Color(hex: 0x6F737B)
-        case .graphite: return Color(hex: 0x43474F)
-        case .lilac: return Color(hex: 0x7F73A3)
-        case .mint: return Color(hex: 0x5D8F82)
-        case .cloud: return Color(hex: 0xAEB3BE)
+        case .iceBlue: return Color(hex: 0x9FC1DD)
+        case .classicGray: return Color(hex: 0x7E8490)
+        case .lilac: return Color(hex: 0xA394C9)
+        case .mint: return Color(hex: 0x82BCA7)
+        case .peach: return Color(hex: 0xD6A28F)
         }
     }
 
     var outline: Color {
-        Color(hex: 0x111216)
+        Color(hex: 0x07080C)
     }
 
-    var eyeWhite: Color {
-        Color(hex: 0xF7F8FA)
+    var tearColor: Color {
+        Color(hex: 0x3ABCF6)
     }
 
     var next: BlobPalette {
         let all = Self.allCases
-        guard let idx = all.firstIndex(of: self) else { return .classicGray }
+        guard let idx = all.firstIndex(of: self) else { return .iceBlue }
         return all[(idx + 1) % all.count]
     }
 }
@@ -204,7 +204,7 @@ struct PetState: Codable, Equatable {
     var isSleeping: Bool
     var item: CornerItem
     var palette: BlobPalette
-    var showRedDrop: Bool
+    var showTear: Bool
     var bubbleText: String
     var lastInteraction: Date
 
@@ -216,8 +216,8 @@ struct PetState: Codable, Equatable {
         mood: PetMood = .chill,
         isSleeping: Bool = false,
         item: CornerItem = .boot,
-        palette: BlobPalette = .classicGray,
-        showRedDrop: Bool = true,
+        palette: BlobPalette = .iceBlue,
+        showTear: Bool = true,
         bubbleText: String = "",
         lastInteraction: Date = Date()
     ) {
@@ -229,7 +229,7 @@ struct PetState: Codable, Equatable {
         self.isSleeping = isSleeping
         self.item = item
         self.palette = palette
-        self.showRedDrop = showRedDrop
+        self.showTear = showTear
         self.bubbleText = bubbleText
         self.lastInteraction = lastInteraction
     }
@@ -243,15 +243,15 @@ struct PetState: Codable, Equatable {
         mood = try c.decodeIfPresent(PetMood.self, forKey: .mood) ?? .chill
         isSleeping = try c.decodeIfPresent(Bool.self, forKey: .isSleeping) ?? false
         item = try c.decodeIfPresent(CornerItem.self, forKey: .item) ?? .boot
-        palette = try c.decodeIfPresent(BlobPalette.self, forKey: .palette) ?? .classicGray
-        showRedDrop = try c.decodeIfPresent(Bool.self, forKey: .showRedDrop) ?? true
+        palette = try c.decodeIfPresent(BlobPalette.self, forKey: .palette) ?? .iceBlue
+        showTear = try c.decodeIfPresent(Bool.self, forKey: .showTear) ?? true
         bubbleText = try c.decodeIfPresent(String.self, forKey: .bubbleText) ?? ""
         lastInteraction = try c.decodeIfPresent(Date.self, forKey: .lastInteraction) ?? Date()
     }
 }
 
 enum PetStore {
-    private static let stateKey = "krugly_krug_pet_state_v1"
+    private static let stateKey = "krugly_krug_pet_state_v2"
     private static let fallbackGroup = "group.com.looklikecarti.kruglykrug"
 
     static let activeAppGroup: String? = {
@@ -413,9 +413,9 @@ enum PetStore {
     }
 
     @discardableResult
-    static func toggleRedDrop() -> PetState {
+    static func toggleTear() -> PetState {
         var state = load()
-        state.showRedDrop.toggle()
+        state.showTear.toggle()
         state.lastInteraction = Date()
         save(state)
         return state
