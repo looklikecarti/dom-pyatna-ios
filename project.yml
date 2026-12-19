@@ -1,0 +1,72 @@
+name: KruglyKrug
+options:
+  bundleIdPrefix: com.looklikecarti
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    GENERATE_INFOPLIST_FILE: NO
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    CLANG_ENABLE_MODULES: YES
+
+targets:
+  KruglyKrug:
+    type: application
+    platform: iOS
+    sources:
+      - path: KruglyKrug
+      - path: Shared
+    settings:
+      base:
+        INFOPLIST_FILE: KruglyKrug/Info.plist
+        CODE_SIGN_ENTITLEMENTS: KruglyKrug/KruglyKrug.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: com.looklikecarti.kruglykrug
+        PRODUCT_NAME: KruglyKrug
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    dependencies:
+      - target: KruglyKrugWidget
+        embed: true
+        codeSign: false
+      - sdk: SwiftUI.framework
+      - sdk: WidgetKit.framework
+      - sdk: AppIntents.framework
+
+  KruglyKrugWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: KruglyKrugWidget
+      - path: Shared
+    settings:
+      base:
+        INFOPLIST_FILE: KruglyKrugWidget/Info.plist
+        CODE_SIGN_ENTITLEMENTS: KruglyKrugWidget/KruglyKrugWidget.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: com.looklikecarti.kruglykrug.widget
+        PRODUCT_NAME: KruglyKrugWidget
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+          - "@executable_path/../../Frameworks"
+    dependencies:
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+      - sdk: AppIntents.framework
+
+schemes:
+  KruglyKrug:
+    build:
+      targets:
+        KruglyKrug: all
+        KruglyKrugWidget: all
+    archive:
+      config: Release
