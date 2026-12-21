@@ -1,0 +1,85 @@
+name: Build Unsigned IPA
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-ipa:
+    name: Build KruglyKrug unsigned IPA
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Install XcodeGen
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen --version
+
+      - name: Build unsigned IPA
+        run: sh Scripts/build-unsigned-ipa.sh --output "$RUNNER_TEMP/ipa"
+
+      - name: Verify IPA contents and metadata
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP/ipa"
+          shasum -a 256 -c KruglyKrug-unsigned.ipa.sha256
+          if unzip -l KruglyKrug-unsigned.ipa | grep -q 'embedded\.mobileprovision'; then
+            echo "error: IPA contains embedded.mobileprovision" >&2
+            exit 1
+          fi
+          CHECK_DIR=$(mktemp -d)
+          unzip -q KruglyKrug-unsigned.ipa -d "$CHECK_DIR"
+          APP="$CHECK_DIR/Payload/KruglyKrug.app"
+          EXT="$APP/PlugIns/KruglyKrugWidget.appex"
+          test -d "$APP"
+          test -d "$EXT"
+          APP_NAME=$(plutil -extract CFBundleDisplayName raw "$APP/Info.plist")
+          EXT_NAME=$(plutil -extract CFBundleDisplayName raw "$EXT/Info.plist")
+          echo "App display name: $APP_NAME"
+          echo "Widget display name: $EXT_NAME"
+          test "$APP_NAME" = "круглы круг"
+          test "$EXT_NAME" = "круглы круг"
+          codesign -dv "$APP" 2>&1 | grep -q 'Signature=adhoc'
+          codesign -dv "$EXT" 2>&1 | grep -q 'Signature=adhoc'
+          codesign -d --entitlements - --xml "$APP" 2>/dev/null | grep -q 'group.com.looklikecarti.kruglykrug'
+          codesign -d --entitlements - --xml "$EXT" 2>/dev/null | grep -q 'group.com.looklikecarti.kruglykrug'
+          rm -rf "$CHECK_DIR"
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KruglyKrug-unsigned-ipa
+          path: ${{ runner.temp }}/ipa/
+          if-no-files-found: error
+
+      - name: Publish latest GitHub Release on main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          TAG="v1.0.0-latest"
+          NOTES="Готовая неподписанная сборка **круглы круг** (SwiftUI + WidgetKit 2×4) для установки на iPhone через **Sideloadly**."
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "круглы круг (unsigned IPA)" --notes "$NOTES" --latest
+          else
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "круглы круг (unsigned IPA)" --notes "$NOTES" --latest
+          fi
+          gh release upload "$TAG" "$RUNNER_TEMP"/ipa/* --repo "$GITHUB_REPOSITORY" --clobber
