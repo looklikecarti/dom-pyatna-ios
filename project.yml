@@ -38,6 +38,8 @@ targets:
       - sdk: SwiftUI.framework
       - sdk: WidgetKit.framework
       - sdk: AppIntents.framework
+      - sdk: AVFoundation.framework
+      - sdk: ActivityKit.framework
 
   KruglyKrugWidget:
     type: app-extension
@@ -61,6 +63,8 @@ targets:
       - sdk: WidgetKit.framework
       - sdk: SwiftUI.framework
       - sdk: AppIntents.framework
+      - sdk: AVFoundation.framework
+      - sdk: ActivityKit.framework
 
 schemes:
   KruglyKrug:

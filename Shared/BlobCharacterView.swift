@@ -100,32 +100,33 @@ private struct OrganicEyeShape: Shape {
     }
 }
 
-/// Classic pointed-top teardrop hanging beneath the left eye.
+/// Hand-drawn flat matte teardrop overlapping the bottom-left edge of the left eye.
 private struct TeardropShape: Shape {
     func path(in rect: CGRect) -> Path {
         let w = rect.width
         let h = rect.height
         var path = Path()
-        path.move(to: CGPoint(x: w * 0.48, y: h * 0.02))
+        // Slightly left-leaning rounded tip at top, plump right-leaning bottom belly
+        path.move(to: CGPoint(x: w * 0.42, y: h * 0.04))
         path.addCurve(
-            to: CGPoint(x: w * 0.96, y: h * 0.64),
-            control1: CGPoint(x: w * 0.64, y: h * 0.26),
-            control2: CGPoint(x: w * 0.96, y: h * 0.46)
+            to: CGPoint(x: w * 0.94, y: h * 0.62),
+            control1: CGPoint(x: w * 0.62, y: h * 0.24),
+            control2: CGPoint(x: w * 0.96, y: h * 0.44)
         )
         path.addCurve(
-            to: CGPoint(x: w * 0.50, y: h * 0.98),
-            control1: CGPoint(x: w * 0.96, y: h * 0.84),
-            control2: CGPoint(x: w * 0.75, y: h * 0.98)
+            to: CGPoint(x: w * 0.46, y: h * 0.96),
+            control1: CGPoint(x: w * 0.93, y: h * 0.85),
+            control2: CGPoint(x: w * 0.72, y: h * 0.97)
         )
         path.addCurve(
-            to: CGPoint(x: w * 0.04, y: h * 0.64),
-            control1: CGPoint(x: w * 0.24, y: h * 0.98),
-            control2: CGPoint(x: w * 0.04, y: h * 0.84)
+            to: CGPoint(x: w * 0.06, y: h * 0.68),
+            control1: CGPoint(x: w * 0.20, y: h * 0.95),
+            control2: CGPoint(x: w * 0.05, y: h * 0.84)
         )
         path.addCurve(
-            to: CGPoint(x: w * 0.48, y: h * 0.02),
-            control1: CGPoint(x: w * 0.04, y: h * 0.46),
-            control2: CGPoint(x: w * 0.32, y: h * 0.26)
+            to: CGPoint(x: w * 0.42, y: h * 0.04),
+            control1: CGPoint(x: w * 0.07, y: h * 0.46),
+            control2: CGPoint(x: w * 0.26, y: h * 0.20)
         )
         path.closeSubpath()
         return path
@@ -169,6 +170,114 @@ private struct OrganicMouthShape: Shape {
     }
 }
 
+/// Soft wide squishy mochi silhouette with a tiny top tuft.
+struct ChubbyMochiShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        let w = rect.width
+        let h = rect.height
+        var path = Path()
+        path.move(to: CGPoint(x: w * 0.50, y: h * 0.08))
+        path.addCurve(
+            to: CGPoint(x: w * 0.62, y: h * 0.14),
+            control1: CGPoint(x: w * 0.54, y: h * 0.02),
+            control2: CGPoint(x: w * 0.59, y: h * 0.08)
+        )
+        path.addCurve(
+            to: CGPoint(x: w * 0.96, y: h * 0.58),
+            control1: CGPoint(x: w * 0.85, y: h * 0.16),
+            control2: CGPoint(x: w * 0.97, y: h * 0.36)
+        )
+        path.addCurve(
+            to: CGPoint(x: w * 0.84, y: h * 0.90),
+            control1: CGPoint(x: w * 0.96, y: h * 0.78),
+            control2: CGPoint(x: w * 0.91, y: h * 0.86)
+        )
+        path.addCurve(
+            to: CGPoint(x: w * 0.16, y: h * 0.90),
+            control1: CGPoint(x: w * 0.66, y: h * 0.97),
+            control2: CGPoint(x: w * 0.34, y: h * 0.97)
+        )
+        path.addCurve(
+            to: CGPoint(x: w * 0.04, y: h * 0.58),
+            control1: CGPoint(x: w * 0.09, y: h * 0.86),
+            control2: CGPoint(x: w * 0.04, y: h * 0.78)
+        )
+        path.addCurve(
+            to: CGPoint(x: w * 0.38, y: h * 0.14),
+            control1: CGPoint(x: w * 0.03, y: h * 0.36),
+            control2: CGPoint(x: w * 0.15, y: h * 0.16)
+        )
+        path.addCurve(
+            to: CGPoint(x: w * 0.50, y: h * 0.08),
+            control1: CGPoint(x: w * 0.42, y: h * 0.08),
+            control2: CGPoint(x: w * 0.46, y: h * 0.02)
+        )
+        path.closeSubpath()
+        return path
+    }
+}
+
+/// Floating cloud/wisp silhouette with gentle scalloped bottom edge.
+struct GhostWispShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        let w = rect.width
+        let h = rect.height
+        var path = Path()
+        path.move(to: CGPoint(x: w * 0.50, y: h * 0.05))
+        path.addCurve(
+            to: CGPoint(x: w * 0.90, y: h * 0.46),
+            control1: CGPoint(x: w * 0.77, y: h * 0.05),
+            control2: CGPoint(x: w * 0.91, y: h * 0.24)
+        )
+        path.addLine(to: CGPoint(x: w * 0.92, y: h * 0.86))
+        path.addQuadCurve(to: CGPoint(x: w * 0.72, y: h * 0.88), control: CGPoint(x: w * 0.83, y: h * 0.98))
+        path.addQuadCurve(to: CGPoint(x: w * 0.50, y: h * 0.89), control: CGPoint(x: w * 0.61, y: h * 0.78))
+        path.addQuadCurve(to: CGPoint(x: w * 0.28, y: h * 0.88), control: CGPoint(x: w * 0.39, y: h * 0.98))
+        path.addQuadCurve(to: CGPoint(x: w * 0.08, y: h * 0.86), control: CGPoint(x: w * 0.17, y: h * 0.78))
+        path.addLine(to: CGPoint(x: w * 0.10, y: h * 0.46))
+        path.addCurve(
+            to: CGPoint(x: w * 0.50, y: h * 0.05),
+            control1: CGPoint(x: w * 0.09, y: h * 0.24),
+            control2: CGPoint(x: w * 0.23, y: h * 0.05)
+        )
+        path.closeSubpath()
+        return path
+    }
+}
+
+/// Slightly rounded silhouette frame used for the user's future custom artwork slot.
+struct CustomPlaceholderShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        RoundedRectangle(cornerRadius: min(rect.width, rect.height) * 0.38, style: .continuous)
+            .path(in: rect.insetBy(dx: rect.width * 0.06, dy: rect.height * 0.06))
+    }
+}
+
+private struct AnyCharacterShape: Shape {
+    let skin: CharacterSkin
+
+    func path(in rect: CGRect) -> Path {
+        switch skin {
+        case .classicBlob: return BlobShape().path(in: rect)
+        case .chubbyMochi: return ChubbyMochiShape().path(in: rect)
+        case .ghostWisp: return GhostWispShape().path(in: rect)
+        case .customSlot: return CustomPlaceholderShape().path(in: rect)
+        }
+    }
+}
+
+private enum CustomSkinAsset {
+    static func hasArtwork(named name: String) -> Bool {
+        #if canImport(UIKit)
+        return UIImage(named: name) != nil
+        #elseif canImport(AppKit)
+        return NSImage(named: NSImage.Name(name)) != nil
+        #else
+        return false
+        #endif
+    }
+}
+
 struct BlobCharacterView: View {
     let palette: BlobPalette
     let mood: PetMood
@@ -178,13 +287,28 @@ struct BlobCharacterView: View {
     var showTear: Bool = true
     var size: CGFloat = 118
     var monochrome: Bool = false
+    var skin: CharacterSkin = .classicBlob
+    var isBlinking: Bool = false
+    var inDarkness: Bool = false
+    var resolvedPalette: ResolvedPalette? = nil
+
+    private var activePalette: ResolvedPalette {
+        resolvedPalette ?? ResolvedPalette.from(palette)
+    }
 
     private var strokeWidth: CGFloat {
         max(1.8, size * 0.032)
     }
 
     private var inkColor: Color {
-        monochrome ? Color.primary : palette.outline
+        if monochrome {
+            return Color.primary
+        }
+        return inDarkness ? Color(hex: 0xE2F1FF) : activePalette.outline
+    }
+
+    private var bodyShape: AnyCharacterShape {
+        AnyCharacterShape(skin: skin)
     }
 
     private var faceX: CGFloat {
@@ -215,38 +339,69 @@ struct BlobCharacterView: View {
         ZStack {
             if !monochrome {
                 Ellipse()
-                    .fill(Color.black.opacity(0.36))
+                    .fill(Color.black.opacity(activePalette.isFlat ? 0.18 : (inDarkness ? 0.55 : 0.36)))
                     .frame(width: size * 0.78, height: size * 0.14)
                     .offset(y: size * 0.44)
                     .blur(radius: size * 0.04)
             }
 
             ZStack {
-                if monochrome {
-                    BlobShape()
+                if let assetName = skin.assetName, CustomSkinAsset.hasArtwork(named: assetName), !monochrome {
+                    Image(assetName)
+                        .resizable()
+                        .scaledToFit()
+                        .opacity(inDarkness ? 0.32 : 1.0)
+                } else if monochrome {
+                    bodyShape
                         .fill(Color.primary.opacity(0.24))
                         .overlay(
-                            BlobShape()
-                                .stroke(Color.primary, lineWidth: strokeWidth)
+                            bodyShape
+                                .stroke(
+                                    Color.primary,
+                                    style: skin == .customSlot
+                                        ? StrokeStyle(lineWidth: strokeWidth, dash: [max(3, size * 0.05), max(2, size * 0.035)])
+                                        : StrokeStyle(lineWidth: strokeWidth)
+                                )
                         )
+                } else if activePalette.isFlat {
+                    // Pure flat solid color with zero gradient fade or rim glow (matches Sleep Focus screenshot)
+                    bodyShape
+                        .fill(activePalette.fill)
                 } else {
-                    BlobShape()
+                    bodyShape
                         .fill(
                             RadialGradient(
-                                colors: [palette.highlight, palette.fill, palette.shadow],
+                                colors: inDarkness
+                                    ? [Color(hex: 0x263142), Color(hex: 0x161D2B), Color(hex: 0x0D1119)]
+                                    : [activePalette.highlight, activePalette.fill, activePalette.shadow],
                                 center: UnitPoint(x: 0.42, y: 0.28),
                                 startRadius: size * 0.05,
                                 endRadius: size * 0.78
                             )
                         )
+                        .overlay(
+                            bodyShape
+                                .stroke(
+                                    inDarkness
+                                        ? Color(hex: 0x9AD2FF).opacity(0.32)
+                                        : (skin == .customSlot
+                                            ? Color.white.opacity(0.42)
+                                            : (activePalette.rimColor ?? Color.clear)),
+                                    style: skin == .customSlot
+                                        ? StrokeStyle(lineWidth: max(1.6, size * 0.02), dash: [max(4, size * 0.06), max(3, size * 0.04)])
+                                        : StrokeStyle(lineWidth: max(1.2, size * 0.015))
+                                )
+                        )
                 }
 
                 faceLayer
-                    .clipShape(BlobShape())
+                    .clipShape(bodyShape)
             }
             .frame(width: size, height: size * 0.96)
             .shadow(
-                color: monochrome ? .clear : Color.black.opacity(0.32),
+                color: (monochrome || activePalette.isFlat)
+                    ? .clear
+                    : (inDarkness ? Color(hex: 0x3ABCF6).opacity(0.16) : Color.black.opacity(0.32)),
                 radius: size * 0.05,
                 y: size * 0.03
             )
@@ -268,30 +423,13 @@ struct BlobCharacterView: View {
             eyeView(isRight: true)
                 .offset(x: size * 0.165 + eyeShiftX, y: -size * 0.125 + eyeShiftY)
 
-            // Cyan teardrop hanging from the bottom-left edge of the LEFT eye
+            // Flat matte cyan teardrop (#37BEF6) overlapping the bottom-left edge of the LEFT eye
             if showTear && !isSleeping && !monochrome {
+                let tearScale: CGFloat = mood == .sad ? 1.14 : 1.0
                 TeardropShape()
-                    .fill(palette.tearColor)
-                    .frame(width: size * 0.068, height: size * 0.100)
-                    .overlay(
-                        Ellipse()
-                            .fill(Color.white.opacity(0.28))
-                            .frame(width: size * 0.016, height: size * 0.028)
-                            .offset(x: -size * 0.010, y: size * 0.008)
-                    )
-                    .rotationEffect(.degrees(4))
-                    .offset(x: -size * 0.132 + eyeShiftX, y: size * 0.038 + eyeShiftY)
-            }
-
-            if mood == .happy && !isSleeping && !monochrome {
-                Ellipse()
-                    .fill(Color(hex: 0xF472B6).opacity(0.36))
-                    .frame(width: size * 0.12, height: size * 0.06)
-                    .offset(x: -size * 0.19 + faceX, y: size * 0.06 + faceY)
-                Ellipse()
-                    .fill(Color(hex: 0xF472B6).opacity(0.36))
-                    .frame(width: size * 0.12, height: size * 0.06)
-                    .offset(x: size * 0.25 + faceX, y: -size * 0.01 + faceY)
+                    .fill(activePalette.tearColor)
+                    .frame(width: size * 0.078 * tearScale, height: size * 0.112 * tearScale)
+                    .offset(x: -size * 0.140 + eyeShiftX, y: size * 0.028 + eyeShiftY)
             }
 
             mouthView
@@ -310,16 +448,54 @@ struct BlobCharacterView: View {
                 .stroke(inkColor, style: StrokeStyle(lineWidth: max(2.8, size * 0.044), lineCap: .round))
                 .frame(width: eyeW * 0.95, height: eyeH * 0.58)
                 .offset(y: -eyeH * 0.06)
+        } else if isBlinking {
+            Capsule()
+                .fill(inkColor)
+                .frame(width: eyeW * 0.96, height: max(2.4, size * 0.032))
+                .offset(y: eyeH * 0.05)
         } else if mood == .happy {
             ArcShape(startAngle: .degrees(200), endAngle: .degrees(340))
                 .stroke(inkColor, style: StrokeStyle(lineWidth: max(2.8, size * 0.046), lineCap: .round))
                 .frame(width: eyeW * 0.95, height: eyeH * 0.62)
                 .offset(y: eyeH * 0.10)
+        } else if mood == .hungry {
+            ZStack {
+                OrganicEyeShape(isRight: isRight)
+                    .fill(inkColor)
+                    .frame(width: eyeW * 1.08, height: eyeH * 1.12)
+                if !monochrome {
+                    Circle()
+                        .fill(Color.white.opacity(0.92))
+                        .frame(width: eyeW * 0.28, height: eyeW * 0.28)
+                        .offset(x: -eyeW * 0.16, y: -eyeH * 0.18)
+                    Circle()
+                        .fill(Color.white.opacity(0.65))
+                        .frame(width: eyeW * 0.13, height: eyeW * 0.13)
+                        .offset(x: eyeW * 0.16, y: eyeH * 0.18)
+                }
+            }
+        } else if mood == .yawning {
+            OrganicEyeShape(isRight: isRight)
+                .fill(inkColor)
+                .frame(width: eyeW * 0.94, height: eyeH * 0.56)
+                .offset(y: eyeH * 0.05)
+        } else if mood == .focused {
+            OrganicEyeShape(isRight: isRight)
+                .fill(inkColor)
+                .frame(width: eyeW * 0.96, height: eyeH * 0.72)
+                .offset(y: eyeH * 0.04)
+        } else if mood == .sad {
+            OrganicEyeShape(isRight: isRight)
+                .fill(inkColor)
+                .frame(width: eyeW, height: eyeH * 0.84)
+                .rotationEffect(.degrees(isRight ? 14 : -14))
+                .offset(y: eyeH * 0.06)
         } else {
             let scale: CGFloat = mood == .surprised ? 0.88 : 1.0
             OrganicEyeShape(isRight: isRight)
                 .fill(inkColor)
                 .frame(width: eyeW * scale, height: eyeH * scale)
+                .shadow(color: inDarkness && !monochrome ? Color(hex: 0x9AD2FF).opacity(0.65) : .clear, radius: size * 0.06)
         }
     }
 
@@ -333,6 +509,26 @@ struct BlobCharacterView: View {
             ArcShape(startAngle: .degrees(18), endAngle: .degrees(162))
                 .stroke(inkColor, style: StrokeStyle(lineWidth: max(3.0, size * 0.048), lineCap: .round))
                 .frame(width: size * 0.24, height: size * 0.12)
+        } else if mood == .hungry {
+            ArcShape(startAngle: .degrees(200), endAngle: .degrees(340))
+                .stroke(inkColor, style: StrokeStyle(lineWidth: max(2.6, size * 0.040), lineCap: .round))
+                .frame(width: size * 0.20, height: size * 0.11)
+                .offset(y: size * 0.03)
+        } else if mood == .yawning {
+            Ellipse()
+                .fill(inkColor)
+                .frame(width: size * 0.19, height: size * 0.25)
+                .offset(y: size * 0.02)
+        } else if mood == .sad {
+            ArcShape(startAngle: .degrees(202), endAngle: .degrees(338))
+                .stroke(inkColor, style: StrokeStyle(lineWidth: max(2.8, size * 0.044), lineCap: .round))
+                .frame(width: size * 0.24, height: size * 0.13)
+                .offset(y: size * 0.04)
+        } else if mood == .focused {
+            Capsule()
+                .fill(inkColor)
+                .frame(width: size * 0.14, height: max(2.6, size * 0.036))
+                .rotationEffect(.degrees(-8))
         } else if mood == .nom || mood == .surprised {
             Ellipse()
                 .fill(inkColor)
@@ -362,92 +558,91 @@ private struct ArcShape: Shape {
     }
 }
 
-/// Crisp pixel-art corner prop drawn natively with SwiftUI rectangles.
-struct PixelItemView: View {
-    let item: CornerItem
+// MARK: - Feed Fish Icon
+
+private struct FishBodyShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        let w = rect.width
+        let h = rect.height
+        var p = Path()
+        p.move(to: CGPoint(x: w * 0.94, y: h * 0.52))
+        p.addCurve(
+            to: CGPoint(x: w * 0.28, y: h * 0.52),
+            control1: CGPoint(x: w * 0.82, y: h * 0.18),
+            control2: CGPoint(x: w * 0.42, y: h * 0.16)
+        )
+        p.addCurve(
+            to: CGPoint(x: w * 0.94, y: h * 0.52),
+            control1: CGPoint(x: w * 0.42, y: h * 0.86),
+            control2: CGPoint(x: w * 0.82, y: h * 0.84)
+        )
+        p.closeSubpath()
+        return p
+    }
+}
+
+private struct FishTailShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        let w = rect.width
+        let h = rect.height
+        var p = Path()
+        p.move(to: CGPoint(x: w * 0.34, y: h * 0.52))
+        p.addQuadCurve(to: CGPoint(x: w * 0.08, y: h * 0.24), control: CGPoint(x: w * 0.18, y: h * 0.26))
+        p.addQuadCurve(to: CGPoint(x: w * 0.16, y: h * 0.52), control: CGPoint(x: w * 0.13, y: h * 0.42))
+        p.addQuadCurve(to: CGPoint(x: w * 0.08, y: h * 0.80), control: CGPoint(x: w * 0.13, y: h * 0.62))
+        p.addQuadCurve(to: CGPoint(x: w * 0.34, y: h * 0.52), control: CGPoint(x: w * 0.18, y: h * 0.78))
+        p.closeSubpath()
+        return p
+    }
+}
+
+struct FeedFishIconView: View {
     var size: CGFloat = 22
 
-    private var grid: [[Int]] {
-        switch item {
-        case .boot:
-            // Iconic orange pixel L-shaped boot matching the Home Screen reference
-            return [
-                [0, 0, 0, 2, 1],
-                [0, 0, 0, 1, 1],
-                [0, 0, 0, 1, 1],
-                [2, 1, 1, 1, 1],
-                [1, 1, 1, 1, 1]
-            ]
-        case .fish:
-            return [
-                [0, 0, 1, 1, 0],
-                [2, 0, 1, 3, 1],
-                [2, 1, 1, 1, 1],
-                [2, 0, 1, 1, 0],
-                [0, 0, 0, 0, 0]
-            ]
-        case .heart:
-            return [
-                [0, 1, 0, 1, 0],
-                [1, 2, 1, 1, 1],
-                [1, 1, 1, 1, 1],
-                [0, 1, 1, 1, 0],
-                [0, 0, 1, 0, 0]
-            ]
-        case .star:
-            return [
-                [0, 0, 1, 0, 0],
-                [0, 1, 2, 1, 0],
-                [1, 1, 1, 1, 1],
-                [0, 1, 1, 1, 0],
-                [1, 0, 0, 0, 1]
-            ]
-        case .coffee:
-            return [
-                [0, 2, 0, 2, 0],
-                [1, 1, 1, 1, 0],
-                [1, 1, 1, 1, 1],
-                [1, 1, 1, 1, 0],
-                [0, 1, 1, 0, 0]
-            ]
-        }
-    }
-
-    private func color(for value: Int) -> Color {
-        switch (item, value) {
-        case (.boot, 1): return Color(hex: 0xE67E22)
-        case (.boot, 2): return Color(hex: 0xF5B041)
-        case (.fish, 1): return Color(hex: 0x22D3EE)
-        case (.fish, 2): return Color(hex: 0xF472B6)
-        case (.fish, 3): return Color(hex: 0x0F172A)
-        case (.heart, 1): return Color(hex: 0xFB7185)
-        case (.heart, 2): return Color(hex: 0xFFE4E6)
-        case (.star, 1): return Color(hex: 0xFBBF24)
-        case (.star, 2): return Color(hex: 0xFEF3C7)
-        case (.coffee, 1): return Color(hex: 0xC28B60)
-        case (.coffee, 2): return Color(hex: 0xE5E7EB).opacity(0.8)
-        default: return .clear
-        }
-    }
-
     var body: some View {
-        let rows = grid.count
-        let cols = grid[0].count
-        let cell = size / CGFloat(max(rows, cols))
-
-        VStack(spacing: 0) {
-            ForEach(0..<rows, id: \.self) { r in
-                HStack(spacing: 0) {
-                    ForEach(0..<cols, id: \.self) { c in
-                        let v = grid[r][c]
-                        Rectangle()
-                            .fill(color(for: v))
-                            .frame(width: cell, height: cell)
-                    }
-                }
+        ZStack {
+            // Dorsal fin
+            Ellipse()
+                .fill(Color(hex: 0xF472B6))
+                .frame(width: size * 0.30, height: size * 0.20)
+                .rotationEffect(.degrees(-18))
+                .offset(x: size * 0.04, y: -size * 0.24)
+            // Tail fin
+            FishTailShape()
+                .fill(
+                    LinearGradient(
+                        colors: [Color(hex: 0xF9A8D4), Color(hex: 0xEC4899)],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
+            // Fish body
+            FishBodyShape()
+                .fill(
+                    LinearGradient(
+                        colors: [Color(hex: 0x67E8F9), Color(hex: 0x0EA5E9), Color(hex: 0x0284C7)],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
+            // Belly sheen
+            Capsule()
+                .fill(Color.white.opacity(0.36))
+                .frame(width: size * 0.34, height: size * 0.10)
+                .offset(x: size * 0.08, y: size * 0.12)
+            // Eye with glint
+            ZStack {
+                Circle()
+                    .fill(Color(hex: 0x0F172A))
+                    .frame(width: max(2.2, size * 0.12), height: max(2.2, size * 0.12))
+                Circle()
+                    .fill(Color.white)
+                    .frame(width: max(0.9, size * 0.045), height: max(0.9, size * 0.045))
+                    .offset(x: -size * 0.02, y: -size * 0.02)
             }
+            .offset(x: size * 0.24, y: -size * 0.03)
         }
         .frame(width: size, height: size)
-        .shadow(color: Color.black.opacity(0.35), radius: 2, y: 1)
+        .shadow(color: Color.black.opacity(0.32), radius: max(1.5, size * 0.08), y: max(1, size * 0.04))
     }
 }
