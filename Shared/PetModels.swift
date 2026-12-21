@@ -969,6 +969,9 @@ enum PetStore {
     static func save(_ state: PetState) {
         guard let data = try? JSONEncoder().encode(state) else { return }
         defaults.set(data, forKey: stateKey)
+        DispatchQueue.main.async {
+            NotificationCenter.default.post(name: .petStateDidChange, object: nil)
+        }
     }
 
     private static func clampScore(_ value: Int) -> Int {
@@ -1259,4 +1262,8 @@ enum PetStore {
         save(state)
         return state
     }
+}
+
+extension Notification.Name {
+    static let petStateDidChange = Notification.Name("kruglyPetStateDidChange")
 }

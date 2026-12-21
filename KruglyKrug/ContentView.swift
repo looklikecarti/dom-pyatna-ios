@@ -4,6 +4,9 @@ import WidgetKit
 #if canImport(AVFoundation) && os(iOS)
 import AVFoundation
 #endif
+#if canImport(AppIntents) && os(iOS)
+import AppIntents
+#endif
 
 private struct FloatingHeart: Identifiable {
     let id = UUID()
@@ -254,6 +257,7 @@ struct ContentView: View {
     @State private var lastKnownLowBattery: Bool = false
     @State private var lastKnownMusicPlaying: Bool = false
     @State private var islandActive: Bool = PetIslandManager.isActive
+    @State private var isTogglingIsland: Bool = false
     @State private var motionSmoother = RoomMotionSmoother()
 
     private let sceneScheduler = Timer.publish(every: 0.5, on: .main, in: .common).autoconnect()
@@ -320,10 +324,21 @@ struct ContentView: View {
             lastKnownMusicPlaying = currentSnap.isMusicPlaying
             islandActive = PetIslandManager.isActive
             PetIslandManager.updateIfActive(from: pet)
+            #if canImport(AppIntents) && os(iOS)
+            syncFocusFilterFromSystem()
+            #endif
             syncIdleGaze()
             pickNextAutonomousScene(initial: true)
             lightHaptic.prepare()
             softHaptic.prepare()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .petStateDidChange)) { _ in
+            let loaded = PetStore.load()
+            if loaded != pet {
+                pet = loaded
+            }
+            currentSnapshotDate = PetStore.now
+            islandActive = PetIslandManager.isActive
         }
         #if canImport(UIKit)
         .onReceive(NotificationCenter.default.publisher(for: UIDevice.batteryLevelDidChangeNotification)) { _ in
@@ -342,11 +357,15 @@ struct ContentView: View {
             if newPhase == .active {
                 pet = PetStore.load()
                 currentSnapshotDate = PetStore.now
+                islandActive = PetIslandManager.isActive
                 #if canImport(UIKit)
                 syncBatteryFromDevice(reloadIfThresholdCrossed: true)
                 #endif
                 #if canImport(AVFoundation) && os(iOS)
                 syncMusicFromDevice(reloadIfChanged: true)
+                #endif
+                #if canImport(AppIntents) && os(iOS)
+                syncFocusFilterFromSystem()
                 #endif
                 if !isDragging { syncIdleGaze() }
             }
@@ -395,10 +414,16 @@ struct ContentView: View {
             }
             Spacer()
             Button {
-                islandActive = PetIslandManager.toggle(from: pet)
-                lightHaptic.impactOccurred()
-                WidgetCenter.shared.reloadAllTimelines()
-                showToast(islandActive ? "На Dynamic Island" : "Убран с острова")
+                guard !isTogglingIsland else { return }
+                isTogglingIsland = true
+                Task { @MainActor in
+                    defer { isTogglingIsland = false }
+                    let res = await PetIslandManager.toggleAsync(from: pet)
+                    islandActive = res.active
+                    lightHaptic.impactOccurred()
+                    WidgetCenter.shared.reloadAllTimelines()
+                    showToast(res.message)
+                }
             } label: {
                 HStack(spacing: 4) {
                     Image(systemName: islandActive ? "capsule.fill" : "capsule")
@@ -1895,6 +1920,33 @@ struct ContentView: View {
                 lastWidgetReloadAt = Date()
             }
             lastKnownMusicPlaying = playing
+        }
+    }
+    #endif
+
+    #if canImport(AppIntents) && os(iOS)
+    private func syncFocusFilterFromSystem() {
+        Task { @MainActor in
+            guard let filter = try? await KruglyFocusFilter.current else { return }
+            let systemMode = filter.mode.petFocusMode
+            let defaults = UserDefaults.standard
+            let key = KruglyFocusFilter.lastSyncedKey
+            let previousRaw = defaults.string(forKey: key)
+
+            if previousRaw == nil {
+                defaults.set(systemMode.rawValue, forKey: key)
+                guard systemMode != .normal else { return }
+            } else if previousRaw == systemMode.rawValue {
+                return
+            } else {
+                defaults.set(systemMode.rawValue, forKey: key)
+            }
+
+            let updated = PetStore.applyFocusMode(systemMode)
+            pet = updated
+            currentSnapshotDate = PetStore.now
+            PetIslandManager.updateIfActive(from: updated)
+            WidgetCenter.shared.reloadAllTimelines()
         }
     }
     #endif

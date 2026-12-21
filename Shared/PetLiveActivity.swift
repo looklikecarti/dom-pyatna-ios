@@ -136,15 +136,25 @@ struct KruglyIslandAttributes: ActivityAttributes {
 
 enum PetIslandManager {
     #if canImport(ActivityKit) && os(iOS)
+    private static var activeActivities: [Activity<KruglyIslandAttributes>] {
+        Activity<KruglyIslandAttributes>.activities.filter { $0.activityState == .active }
+    }
+
+    private static var removableActivities: [Activity<KruglyIslandAttributes>] {
+        Activity<KruglyIslandAttributes>.activities.filter {
+            $0.activityState == .active || $0.activityState == .stale
+        }
+    }
+
     static var isActive: Bool {
-        !Activity<KruglyIslandAttributes>.activities.isEmpty
+        !activeActivities.isEmpty
     }
 
     @discardableResult
     static func startOrUpdate(from state: PetState, at date: Date = PetStore.now) -> Bool {
         let payload = PetIslandPayload.from(state.evaluated(at: date))
         let content = ActivityContent(state: payload, staleDate: date.addingTimeInterval(8 * 3600))
-        let existing = Activity<KruglyIslandAttributes>.activities
+        let existing = activeActivities
         if !existing.isEmpty {
             Task {
                 for activity in existing {
@@ -167,7 +177,7 @@ enum PetIslandManager {
     }
 
     static func updateIfActive(from state: PetState, at date: Date = PetStore.now) {
-        let existing = Activity<KruglyIslandAttributes>.activities
+        let existing = activeActivities
         guard !existing.isEmpty else { return }
         let payload = PetIslandPayload.from(state.evaluated(at: date))
         let content = ActivityContent(state: payload, staleDate: date.addingTimeInterval(8 * 3600))
@@ -179,7 +189,7 @@ enum PetIslandManager {
     }
 
     static func stopAll() {
-        let existing = Activity<KruglyIslandAttributes>.activities
+        let existing = removableActivities
         guard !existing.isEmpty else { return }
         let emptyContent: ActivityContent<PetIslandPayload>? = nil
         Task {
@@ -189,13 +199,36 @@ enum PetIslandManager {
         }
     }
 
-    @discardableResult
-    static func toggle(from state: PetState, at date: Date = PetStore.now) -> Bool {
-        if isActive {
-            stopAll()
-            return false
+    static func toggleAsync(from state: PetState, at date: Date = PetStore.now) async -> (active: Bool, message: String) {
+        let emptyContent: ActivityContent<PetIslandPayload>? = nil
+        if !activeActivities.isEmpty {
+            for activity in removableActivities {
+                await activity.end(emptyContent, dismissalPolicy: .immediate)
+            }
+            return (false, "Убран с острова")
         }
-        return startOrUpdate(from: state, at: date)
+
+        // Clear any leftover stale activities before requesting a fresh one.
+        for activity in removableActivities {
+            await activity.end(emptyContent, dismissalPolicy: .immediate)
+        }
+
+        guard ActivityAuthorizationInfo().areActivitiesEnabled else {
+            return (false, "Включи Live Activities в Настройках")
+        }
+
+        let payload = PetIslandPayload.from(state.evaluated(at: date))
+        let content = ActivityContent(state: payload, staleDate: date.addingTimeInterval(8 * 3600))
+        do {
+            _ = try Activity<KruglyIslandAttributes>.request(
+                attributes: KruglyIslandAttributes(),
+                content: content,
+                pushType: nil
+            )
+            return (true, "На Dynamic Island")
+        } catch {
+            return (false, "Остров: \(error.localizedDescription)")
+        }
     }
     #else
     /// Enabled by default in the macOS emulator so the live Dynamic Island preview is immediately visible.
@@ -213,10 +246,9 @@ enum PetIslandManager {
         isActive = false
     }
 
-    @discardableResult
-    static func toggle(from state: PetState, at date: Date = PetStore.now) -> Bool {
+    static func toggleAsync(from state: PetState, at date: Date = PetStore.now) async -> (active: Bool, message: String) {
         isActive.toggle()
-        return isActive
+        return (isActive, isActive ? "На Dynamic Island" : "Убран с острова")
     }
     #endif
 }
